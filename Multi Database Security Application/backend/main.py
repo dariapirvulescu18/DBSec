@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 from backend.routes import products, auth
 from backend.database.mongodb import products_collection
+from backend.routes.users import router as users_router
 
 load_dotenv()
 
@@ -28,4 +29,5 @@ app.mount(
 
 app.include_router(products.router)
 app.include_router(auth.router)
+app.include_router(users_router)
 

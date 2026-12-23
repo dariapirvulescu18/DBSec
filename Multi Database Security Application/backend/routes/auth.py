@@ -4,6 +4,8 @@ from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from backend.database.mongodb import users_collection
+from backend.database.neo4j import driver
+from backend.database.mongodb import users_collection
 
 router = APIRouter()
 templates = Jinja2Templates(directory="backend/templates")
@@ -117,6 +119,50 @@ def my_profile(request: Request):
             "password": user["password"]
         }
     )
+
+
+@router.get("/my-profile")
+def my_profile(request: Request):
+
+    username = request.session.get("username")
+
+    if not username:
+        return RedirectResponse(
+            "/login/secure",
+            status_code=303
+        )
+
+    # Verificam utilizatorul in MongoDB
+    user = users_collection.find_one({
+        "username": username
+    })
+
+    with driver.session() as session:
+        result = session.run(
+            """
+            MATCH (u:User {username: $username})
+                    -[:PURCHASED]->
+                    (p:Product)
+            RETURN
+                p.name AS name,
+                p.category AS category
+            """,
+            username=username
+        )
+
+        purchased_products = [
+            record.data() for record in result
+        ]
+
+    return templates.TemplateResponse(
+        request=request,
+        name="my_profile.html",
+        context={
+            "username": username,
+            "purchased_products": purchased_products
+        }
+    )
+    
 
 
 @router.post("/logout")

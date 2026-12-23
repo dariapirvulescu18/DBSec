@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Users - Vulnerable</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Search Users</h1>
+
+        <p>
+            Search for users stored in the Neo4j database.
+        </p>
+
+        <div class="warning">
+            <strong>Vulnerable Lab:</strong>
+            This page is intentionally vulnerable to Cypher Injection.
+        </div>
+
+        <form action="/users/search-vulnerable/results" method="GET">
+            <label for="username">Username:</label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username..."
+                value="{{ username | default('') }}"
+            >
+
+            <button type="submit">Search</button>
+        </form>
+
+        {% if searched %}
+            <h2>Search Results</h2>
+
+            {% if error %}
+                <p class="error">
+                    Query error: {{ error }}
+                </p>
+
+            {% elif users %}
+                {% for user in users %}
+                    <div class="product">
+                        <h3>{{ user.username }}</h3>
+                        <p>Role: {{ user.role }}</p>
+                    </div>
+                {% endfor %}
+
+            {% else %}
+                <p>No users found.</p>
+            {% endif %}
+        {% endif %}
+
+        <a href="/">Back to Home</a>
+    </div>
+
+</body>
+</html>

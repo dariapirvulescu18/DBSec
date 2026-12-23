@@ -44,6 +44,38 @@
                 </div>
 
             </div>
+             <section class="card">
+
+            <h2>My Purchased Products</h2>
+
+            
+
+            <div class="products">
+
+                {% for product in purchased_products %}
+
+                    <div class="product">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <span class="category">
+                            {{ product.category }}
+                        </span>
+
+                    </div>
+
+                {% else %}
+
+                    <p>
+                        You have not purchased any products yet.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
 
             <form action="/logout" method="POST">
                 <button type="submit" class="logout-button">
