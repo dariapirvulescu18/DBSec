@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - MultiDB Security</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MultiDB Security Project</h1>
+        <p>My Profile</p>
+    </header>
+
+    <main>
+        <section class="card profile-card">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Welcome, {{ username }}!</h2>
+
+            <p class="success-message">
+                You have successfully logged in!
+            </p>
+
+            <div class="profile-info">
+
+                <div class="profile-field">
+                    <span>Username</span>
+                    <strong>{{ username }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Password</span>
+                    <strong>{{ password }}</strong>
+                </div>
+
+                <div class="profile-field">
+                    <span>Authentication status</span>
+                    <strong class="status-success">Authenticated</strong>
+                </div>
+
+            </div>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+            </form>
+
+        </section>
+    </main>
+
+</body>
+</html>

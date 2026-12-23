@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MultiDB Security Project</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MultiDB Security Project</h1>
+        <p>MongoDB, Neo4j, Redis</p>
+        <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-button" href="/">See products</a>
+        <a class="nav-button" href="/login/secure">Login</a>
+    </nav>
+    </header>
+
+    <main>
+
+        <section class="card">
+
+            <h2>Available products</h2>
+
+            
+            <form action="/" method="GET" class="filter">
+
+                <input
+                    type="text"
+                    name="category"
+                    list="categories"
+                    placeholder="Enter product category"
+                    value="{{ selected_category }}"
+                >
+
+                <datalist id="categories">
+                    {% for category in categories %}
+                        <option value="{{ category }}">
+                    {% endfor %}
+                </datalist>
+
+                <button type="submit">
+                    Filter
+                </button>
+
+                <a href="/">Reset</a>
+
+            </form>
+
+
+
+            <div class="products">
+
+                {% for product in products %}
+
+                    <div class="product">
+
+                        <h3>{{ product.name }}</h3>
+
+                        <span class="category">
+                            {{ product.category }}
+                        </span>
+
+                        <p>{{ product.description }}</p>
+
+                        <strong>
+                            {{ "%.2f"|format(product.price) }} RON
+                        </strong>
+
+                    </div>
+
+                {% else %}
+
+                    <p>Products in this category do not exist.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

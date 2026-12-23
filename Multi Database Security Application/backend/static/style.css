@@ -1,0 +1,261 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+header {
+    background: #202b3c;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    color: #cbd5e1;
+}
+
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000010;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, textarea, select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+button {
+    background: #18a711;
+    color: white;
+    border: none;
+    padding: 11px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0a9e25;
+}
+
+.filter {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.product {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.product h3 {
+    margin-top: 0;
+}
+
+.category {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.login-card {
+    max-width: 450px;
+    margin: 40px auto;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-card label {
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.login-card button {
+    margin-top: 10px;
+    padding: 12px;
+    font-size: 16px;
+}
+
+.login-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-top: 15px;
+    padding: 12px;
+    background: #f3f4f6;
+    border-radius: 6px;
+}
+
+.login-card p {
+    text-align: center;
+    margin-top: 18px;
+}
+
+
+.header-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.nav-button {
+    background: #18a711;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.nav-button:hover {
+    background: #0a9e25;
+}
+.header-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.nav-button {
+    background: #18a711;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.nav-button:hover {
+    background: #0a9e25;
+}
+
+.header-nav .nav-button:first-child {
+    background: #2563eb;
+}
+
+.header-nav .nav-button:first-child:hover {
+    background: #1d4ed8;
+}
+
+.products-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* MY PROFILE PAGE */
+
+.profile-card {
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    line-height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.success-message {
+    color: #15803d;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.profile-info {
+    text-align: left;
+    margin: 25px 0;
+}
+
+.profile-field {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-field span {
+    color: #64748b;
+}
+
+.profile-field strong {
+    overflow-wrap: anywhere;
+}
+
+.status-success {
+    color: #15803d;
+}
+
+.logout-button {
+    background: #dc2626;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.logout-button:hover {
+    background: #b91c1c;
+}

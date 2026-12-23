@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Login - MultiDB Security</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>MultiDB Security Project</h1>
+        <p>MongoDB, Neo4j, Redis</p>
+        <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-button" href="/">See products</a>
+        <a class="nav-button" href="/login/secure">Login</a>
+    </nav>
+    </header>
+    <main>
+        <section class="card login-card">
+            <h2> Login</h2>
+
+            <form id="login-form">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+            </form>
+            <p id="result" role="status" aria-live="polite" style="color: red;"></p>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById("login-form").addEventListener(
+            "submit",
+            async function(event) {
+                event.preventDefault();
+
+                const username = document.getElementById("username").value;
+                const password = document.getElementById("password").value;
+                const result = document.getElementById("result");
+
+                try {
+                    const response = await fetch("/login/secure", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            username: username,
+                            password: password
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        window.location.href = "/my-profile";
+                    } else {
+                        result.textContent = data.message;
+                    }
+
+                } catch (error) {
+                    result.textContent = "Connection error.";
+                }
+            }
+        );
+    </script>
+</body>
+</html>
