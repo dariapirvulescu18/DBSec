@@ -31,9 +31,7 @@ def search_users_vulnerable(request: Request, username: str = ""):
             # Inputul este concatenat direct in query.
             query = f"""
                 MATCH (u:User)
-                WHERE u.username = '{username}'
-                RETURN u.username AS username,
-                       u.role AS role
+                WHERE u.username = '{username}' RETURN u.username AS username, u.role AS role
             """
 
             result = session.run(query)
