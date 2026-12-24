@@ -1,3 +1,4 @@
+# Declaration on the use of AI tools: Model=ChatGPT
 import os
 
 from dotenv import load_dotenv

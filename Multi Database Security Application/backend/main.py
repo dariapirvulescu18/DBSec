@@ -1,4 +1,4 @@
-
+# Declaration on the use of AI tools: Model=ChatGPT
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware

@@ -1,4 +1,4 @@
-
+# Declaration on the use of AI tools: Model=ChatGPT
 import os
 from dotenv import load_dotenv
 from neo4j import GraphDatabase

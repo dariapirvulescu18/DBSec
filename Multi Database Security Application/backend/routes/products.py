@@ -1,4 +1,4 @@
-
+# Declaration on the use of AI tools: Model=ChatGPT
 from datetime import datetime, timezone
 
 from bson import ObjectId

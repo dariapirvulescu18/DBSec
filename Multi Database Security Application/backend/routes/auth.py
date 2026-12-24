@@ -1,4 +1,4 @@
-
+# Declaration on the use of AI tools: Model=ChatGPT
 from fastapi import APIRouter, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
@@ -132,7 +132,6 @@ def my_profile(request: Request):
             status_code=303
         )
 
-    # Verificam utilizatorul in MongoDB
     user = users_collection.find_one({
         "username": username
     })
@@ -163,8 +162,6 @@ def my_profile(request: Request):
         }
     )
     
-
-
 @router.post("/logout")
 def logout(request: Request):
     request.session.clear()

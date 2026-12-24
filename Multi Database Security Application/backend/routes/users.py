@@ -1,4 +1,4 @@
-
+# Declaration on the use of AI tools: Model=ChatGPT
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 from backend.database.neo4j import driver
@@ -27,8 +27,6 @@ def search_users_vulnerable(request: Request, username: str = ""):
 
     try:
         with driver.session() as session:
-            # INTENTIONAT VULNERABIL:
-            # Inputul este concatenat direct in query.
             query = f"""
                 MATCH (u:User)
                 WHERE u.username = '{username}' RETURN u.username AS username, u.role AS role
